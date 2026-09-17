@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assembly Time Study — VA / NVA / ENVA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #EEF0EC; --paper-panel: #FFFFFF; --ink: #1B1F22; --ink-soft: #5B6570;
+    --line: #C9D0D0; --line-strong: #9FA9A9; --steel-deep: #232B31;
+    --va: #1F7A4C; --va-soft: #DCEFE3;
+    --nva: #B23A2E; --nva-soft: #F7E1DC;
+    --enva: #B8860B; --enva-soft: #F4E9CE;
+    --accent: #FF6A1A; --accent-soft: #FFE3D1;
+    --radius: 3px; --mono: 'IBM Plex Mono', ui-monospace, monospace; --sans: 'IBM Plex Sans', system-ui, sans-serif;
+  }
+  :root:not([data-theme="light"]) {
+    @media (prefers-color-scheme: dark) {
+      --paper: #14181B; --paper-panel: #1B2024; --ink: #E7EAEC; --ink-soft: #98A3AB;
+      --line: #313A40; --line-strong: #47535A; --steel-deep: #DDE3E6;
+      --va: #4FBE86; --va-soft: #143324;
+      --nva: #E27568; --nva-soft: #3A1D18;
+      --enva: #D9A83B; --enva-soft: #362B10;
+      --accent: #FF8A47; --accent-soft: #3A2416;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #14181B; --paper-panel: #1B2024; --ink: #E7EAEC; --ink-soft: #98A3AB;
+    --line: #313A40; --line-strong: #47535A; --steel-deep: #DDE3E6;
+    --va: #4FBE86; --va-soft: #143324;
+    --nva: #E27568; --nva-soft: #3A1D18;
+    --enva: #D9A83B; --enva-soft: #362B10;
+    --accent: #FF8A47; --accent-soft: #3A2416;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans);
+    font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased;
+  }
+  .frame { max-width: 1180px; margin: 0 auto; padding: 24px 18px 70px; }
+
+  header.masthead {
+    border-bottom: 2px solid var(--ink); padding-bottom: 14px; margin-bottom: 18px;
+    display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px;
+  }
+  header.masthead h1 { font-size: 20px; font-weight: 700; margin: 0 0 4px; letter-spacing: -0.01em; }
+  header.masthead .sub { color: var(--ink-soft); font-size: 12.5px; max-width: 52ch; }
+
+  .panel { background: var(--paper-panel); border: 1px solid var(--line); border-radius: var(--radius); }
+  .panel + .panel { margin-top: 14px; }
+  .panel-head {
+    padding: 10px 15px; border-bottom: 1px solid var(--line); font-weight: 600; font-size: 12.5px;
+    display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px;
+  }
+  .panel-head .hint { font-weight: 400; font-size: 11px; color: var(--ink-soft); }
+  .panel-body { padding: 15px; }
+
+  /* Assembly tabs */
+  .assembly-tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; padding: 12px 15px; border-bottom: 1px solid var(--line); }
+  .assembly-tab {
+    font-family: var(--sans); font-size: 12.5px; font-weight: 600; padding: 7px 12px;
+    border-radius: var(--radius); border: 1px solid var(--line-strong); background: var(--paper);
+    color: var(--ink-soft); cursor: pointer; display: flex; align-items: center; gap: 7px;
+  }
+  .assembly-tab.active { background: var(--steel-deep); color: #fff; border-color: var(--steel-deep); }
+  .assembly-tab .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--va); display: none; }
+  .assembly-tab.running .dot { display: inline-block; }
+  .assembly-tab .del { opacity: 0.6; font-weight: 400; }
+  .assembly-tab .del:hover { opacity: 1; }
+  .new-assembly-form { display: flex; gap: 6px; align-items: center; }
+  .new-assembly-form input {
+    border: 1px dashed var(--line-strong); background: transparent; border-radius: var(--radius);
+    padding: 7px 9px; font-family: var(--sans); font-size: 12.5px; width: 170px; color: var(--ink);
+  }
+  .new-assembly-form input:focus { outline: none; border-color: var(--accent); border-style: solid; }
+  .new-assembly-form button { padding: 7px 10px; font-size: 12px; }
+
+  /* Clock */
+  .clock-row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .clock-display {
+    background: var(--steel-deep); color: #fff; border-radius: var(--radius); padding: 14px 20px;
+    font-family: var(--mono); font-size: 34px; font-weight: 600; min-width: 200px; text-align: center;
+  }
+  .clock-sub { font-size: 10.5px; color: var(--ink-soft); margin-top: 5px; text-align: center; }
+  .clock-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+  .task-label-field { flex: 1; min-width: 220px; }
+  .task-label-field label { display: block; font-size: 11px; color: var(--ink-soft); margin-bottom: 5px; }
+  .task-label-field input {
+    width: 100%; border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink);
+    border-radius: var(--radius); padding: 9px 10px; font-family: var(--sans); font-size: 13.5px;
+  }
+  .task-label-field input:focus { outline: none; border-color: var(--accent); }
+
+  button {
+    font-family: var(--sans); font-weight: 600; font-size: 13px; border-radius: var(--radius);
+    border: 1px solid transparent; padding: 10px 16px; cursor: pointer;
+    transition: filter .12s ease, transform .06s ease;
+  }
+  button:active { transform: translateY(1px); }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-start { background: var(--va); color: #fff; }
+  .btn-end { background: transparent; border-color: var(--line-strong); color: var(--ink); }
+  .btn-end:hover { border-color: var(--ink); }
+  .btn-export { background: var(--accent); color: #fff; }
+  .btn-export:hover { filter: brightness(1.05); }
+
+  .mark-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+  @media (max-width: 560px) { .mark-row { grid-template-columns: 1fr; } }
+  .mark-btn { padding: 15px 10px; font-size: 14px; text-align: left; display: flex; flex-direction: column; gap: 3px; }
+  .mark-btn .k { font-size: 15px; }
+  .mark-btn .d { font-weight: 400; font-size: 10.5px; opacity: 0.9; }
+  .mark-btn.va { background: var(--va-soft); border: 1.5px solid var(--va); color: var(--va); }
+  .mark-btn.nva { background: var(--nva-soft); border: 1.5px solid var(--nva); color: var(--nva); }
+  .mark-btn.enva { background: var(--enva-soft); border: 1.5px solid var(--enva); color: var(--enva); }
+  .mark-btn:hover { filter: brightness(0.97); }
+  .flow-note { margin-top: 10px; font-size: 11px; color: var(--ink-soft); }
+
+  /* Summary */
+  .summary-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  @media (max-width: 700px) { .summary-strip { grid-template-columns: repeat(2, 1fr); } }
+  .stat { background: var(--paper-panel); padding: 12px 14px; }
+  .stat .k { font-size: 10.5px; color: var(--ink-soft); margin-bottom: 5px; }
+  .stat .v { font-family: var(--mono); font-size: 17px; font-weight: 600; }
+  .stat .v small { font-size: 11px; font-weight: 400; color: var(--ink-soft); }
+  .stat.va-stat .v { color: var(--va); }
+  .stat.nva-stat .v { color: var(--nva); }
+  .stat.enva-stat .v { color: var(--enva); }
+
+  .bar-outer { height: 22px; border-radius: var(--radius); overflow: hidden; display: flex; border: 1px solid var(--line); margin-top: 12px; }
+  .bar-seg { height: 100%; }
+
+  table { width: 100%; border-collapse: collapse; }
+  thead th {
+    text-align: left; font-size: 10.5px; color: var(--ink-soft); font-weight: 600;
+    padding: 7px 9px; border-bottom: 1px solid var(--line-strong); white-space: nowrap;
+  }
+  tbody td { padding: 7px 9px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 12px; white-space: nowrap; }
+  tbody td.label-cell { font-family: var(--sans); font-weight: 500; white-space: normal; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody td.cat-fill { font-weight: 600; }
+  tbody td.cat-fill.va { background: var(--va-soft); color: var(--va); }
+  tbody td.cat-fill.nva { background: var(--nva-soft); color: var(--nva); }
+  tbody td.cat-fill.enva { background: var(--enva-soft); color: var(--enva); }
+  .btn-danger-text { background: none; border: none; color: var(--nva); font-weight: 500; font-size: 11.5px; padding: 3px 5px; cursor: pointer; }
+  .btn-danger-text:hover { text-decoration: underline; }
+
+  .empty-state { padding: 30px 20px; text-align: center; color: var(--ink-soft); }
+  .empty-state .big { font-size: 14px; color: var(--ink); margin-bottom: 4px; font-weight: 600; }
+
+  footer.note { margin-top: 18px; font-size: 11px; color: var(--ink-soft); border-top: 1px solid var(--line); padding-top: 12px; }
+  .toast { position: fixed; bottom: 20px; right: 20px; background: var(--steel-deep); color: #fff;
+    padding: 10px 16px; border-radius: var(--radius); font-size: 12.5px; opacity: 0; transform: translateY(8px);
+    transition: opacity .2s, transform .2s; pointer-events: none; z-index: 50; }
+  .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+<div class="frame">
+
+  <header class="masthead">
+    <div>
+      <h1>Assembly Time Study — VA / NVA / ENVA</h1>
+      <div class="sub">One continuous clock per assembly. Type the operation, tap its category — the segment logs and the clock keeps running straight into the next operation.</div>
+    </div>
+    <div>
+      <button class="btn-export" id="exportBtn">⬇ Export to Excel</button>
+    </div>
+  </header>
+
+  <div class="panel">
+    <div class="assembly-tabs" id="assemblyTabs"></div>
+    <div class="new-assembly-form">
+      <input type="text" id="newAssemblyName" placeholder="New assembly name, e.g. Chute 2">
+      <button class="btn-end" id="addAssemblyBtn">+ Add assembly</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head" id="clockPanelHead">Live capture <span class="hint" id="statusHint">select or add an assembly</span></div>
+    <div class="panel-body" id="clockPanelBody">
+      <div class="empty-state" id="noAssemblyState">
+        <div class="big">No assembly selected</div>
+        Add an assembly above (e.g. "Chute 1", "Fixture Assembly Side 1") to start timing.
+      </div>
+      <div id="clockControlsWrap" style="display:none;">
+        <div class="clock-row">
+          <div>
+            <div class="clock-display" id="clockDisplay">00:00:00</div>
+            <div class="clock-sub" id="clockCaption">elapsed since assembly start</div>
+          </div>
+          <div class="clock-controls">
+            <button class="btn-start" id="startBtn">▶ Start clock</button>
+            <button class="btn-end" id="endBtn" disabled>■ End session</button>
+          </div>
+          <div class="task-label-field">
+            <label for="taskLabel">Current operation</label>
+            <input type="text" id="taskLabel" placeholder="e.g. Side 1 rubber, waiting for material, bolt tightening">
+          </div>
+        </div>
+
+        <div class="mark-row">
+          <button class="mark-btn va" id="markVA" disabled>
+            <span class="k">Lap → VA</span>
+            <span class="d">Value-added — transforms the product</span>
+          </button>
+          <button class="mark-btn enva" id="markENVA" disabled>
+            <span class="k">Lap → ENVA</span>
+            <span class="d">Essential non-value-added — required, no transformation</span>
+          </button>
+          <button class="mark-btn nva" id="markNVA" disabled>
+            <span class="k">Lap → NVA</span>
+            <span class="d">Pure waste — waiting, walking, rework</span>
+          </button>
+        </div>
+        <div class="flow-note">The clock never stops for a lap — it keeps running straight from one operation into the next. "End session" is the only thing that stops it.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">Breakdown — <span id="breakdownAssemblyName">—</span> <span class="hint" id="totalHint">0 operations logged</span></div>
+    <div class="panel-body">
+      <div class="summary-strip">
+        <div class="stat va-stat"><div class="k">Total VA</div><div class="v" id="sumVA">00:00:00<small> · 0%</small></div></div>
+        <div class="stat enva-stat"><div class="k">Total ENVA</div><div class="v" id="sumENVA">00:00:00<small> · 0%</small></div></div>
+        <div class="stat nva-stat"><div class="k">Total NVA</div><div class="v" id="sumNVA">00:00:00<small> · 0%</small></div></div>
+        <div class="stat"><div class="k">Total time</div><div class="v" id="sumTotal">00:00:00</div></div>
+      </div>
+      <div class="bar-outer" id="barOuter"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">Operation log — <span id="tableAssemblyName">—</span></div>
+    <div style="overflow-x:auto;">
+      <table id="logTable" style="display:none;">
+        <thead>
+          <tr><th>#</th><th>Operation</th><th>Start</th><th>End</th><th>VA</th><th>ENVA</th><th>NVA</th><th></th></tr>
+        </thead>
+        <tbody id="logTbody"></tbody>
+      </table>
+      <div class="empty-state" id="logEmpty">
+        <div class="big">No operations logged yet</div>
+        Start the clock, name the operation, and tap its category to log the first segment.
+      </div>
+    </div>
+  </div>
+
+  <footer class="note">
+    VA = value-added (customer pays for it). ENVA = essential non-value-added (required but no transformation — inspection, mandated changeover). NVA = pure waste (waiting, walking, rework). Every assembly keeps its own running clock and log; switch tabs to move between them. Data is kept only in this browser and reloads next time you open the page. Export builds one sheet per assembly plus a summary sheet, matching this layout.
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  const STORAGE_KEY = 'assembly-time-study:v1';
+  let assemblies = [];   // {id, name, elapsedBeforePauseSec, running, runStartedAtMs, operations:[{label, startSec, endSec, category}]}
+  let activeId = null;
+
+  const el = id => document.getElementById(id);
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.assemblies)) {
+          assemblies = parsed.assemblies;
+          activeId = parsed.activeId || (assemblies[0] && assemblies[0].id) || null;
+          // an assembly that was still running when the tab closed keeps running —
+          // its runStartedAtMs is a real timestamp, so resuming just picks the clock
+          // back up from wherever real time has gotten to. Stopping it here would
+          // silently erase however long the tab was closed.
+        }
+      }
+    } catch (e) { /* unavailable — start fresh */ }
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ assemblies, activeId })); } catch (e) { /* ignore */ }
+  }
+
+  function fmtHMS(totalSec) {
+    totalSec = Math.max(0, Math.round(totalSec));
+    const h = Math.floor(totalSec / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = totalSec % 60;
+    return [h,m,s].map(v => String(v).padStart(2,'0')).join(':');
+  }
+  function escapeXml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function uid() { return 'a' + Math.random().toString(36).slice(2,9); }
+
+  function getActive() { return assemblies.find(a => a.id === activeId) || null; }
+
+  function currentElapsedSec(a) {
+    if (!a) return 0;
+    if (!a.running) return a.elapsedBeforePauseSec || 0;
+    return (a.elapsedBeforePauseSec || 0) + (Date.now() - a.runStartedAtMs) / 1000;
+  }
+
+  let tickHandle = null;
+  function startTicking() {
+    if (tickHandle) return;
+    // Display resolution is whole seconds (HH:MM:SS), so a 1s tick is all the
+    // redraw work this needs — ticking faster than the display can show just
+    // burns CPU/battery for a clock that's expected to run for a full shift.
+    tickHandle = setInterval(() => { renderClock(); }, 1000);
+  }
+  function stopTicking() {
+    if (tickHandle) { clearInterval(tickHandle); tickHandle = null; }
+  }
+
+  // ---------- Assembly tabs ----------
+  function renderTabs() {
+    const wrap = el('assemblyTabs');
+    if (assemblies.length === 0) {
+      wrap.innerHTML = '<span style="font-size:12px;color:var(--ink-soft);">No assemblies yet — add one below.</span>';
+      return;
+    }
+    wrap.innerHTML = assemblies.map(a => `
+      <span class="assembly-tab ${a.id === activeId ? 'active' : ''} ${a.running ? 'running' : ''}" data-id="${a.id}">
+        <span class="dot"></span>${escapeXml(a.name)}
+        <span class="del" data-del="${a.id}" title="Delete assembly">✕</span>
+      </span>
+    `).join('');
+    wrap.querySelectorAll('.assembly-tab').forEach(tab => {
+      tab.addEventListener('click', (e) => {
+        if (e.target.hasAttribute('data-del')) return;
+        activeId = tab.getAttribute('data-id');
+        saveState();
+        renderAll();
+      });
+    });
+    wrap.querySelectorAll('[data-del]').forEach(x => {
+      x.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = x.getAttribute('data-del');
+        const a = assemblies.find(x2 => x2.id === id);
+        if (a && !confirm(`Delete "${a.name}" and all its logged operations?`)) return;
+        assemblies = assemblies.filter(x2 => x2.id !== id);
+        if (activeId === id) activeId = assemblies[0] ? assemblies[0].id : null;
+        saveState();
+        renderAll();
+      });
+    });
+  }
+
+  el('addAssemblyBtn').addEventListener('click', () => {
+    const name = el('newAssemblyName').value.trim();
+    if (!name) { el('newAssemblyName').focus(); return; }
+    const a = { id: uid(), name, elapsedBeforePauseSec: 0, running: false, runStartedAtMs: null, operations: [] };
+    assemblies.push(a);
+    activeId = a.id;
+    el('newAssemblyName').value = '';
+    saveState();
+    renderAll();
+  });
+  el('newAssemblyName').addEventListener('keydown', e => { if (e.key === 'Enter') el('addAssemblyBtn').click(); });
+
+  // ---------- Clock panel ----------
+  function renderClock() {
+    const a = getActive();
+    const has = !!a;
+    el('noAssemblyState').style.display = has ? 'none' : 'block';
+    el('clockControlsWrap').style.display = has ? 'block' : 'none';
+    if (!has) { stopTicking(); return; }
+
+    const elapsed = currentElapsedSec(a);
+    el('clockDisplay').textContent = fmtHMS(elapsed);
+    el('clockCaption').textContent = a.running ? `running — ${a.name}` : (elapsed > 0 ? `paused — ${a.name}` : `not started — ${a.name}`);
+    el('statusHint').textContent = a.running ? 'clock running' : (elapsed > 0 ? 'session ended' : 'ready to start');
+
+    const started = elapsed > 0 || a.running;
+    el('startBtn').disabled = a.running;
+    el('startBtn').textContent = started && !a.running && elapsed > 0 ? '▶ Resume clock' : '▶ Start clock';
+    el('endBtn').disabled = !a.running;
+    el('markVA').disabled = !a.running;
+    el('markENVA').disabled = !a.running;
+    el('markNVA').disabled = !a.running;
+
+    if (a.running) startTicking(); else stopTicking();
+  }
+
+  el('startBtn').addEventListener('click', () => {
+    const a = getActive();
+    if (!a || a.running) return;
+    // Only one assembly's clock should run at a time — switching tabs and
+    // starting a different one used to leave the first silently running in
+    // the background, double-counting time. Pause any other running assembly first.
+    assemblies.forEach(other => {
+      if (other.id !== a.id && other.running) {
+        other.elapsedBeforePauseSec = currentElapsedSec(other);
+        other.running = false;
+        other.runStartedAtMs = null;
+      }
+    });
+    a.running = true;
+    a.runStartedAtMs = Date.now();
+    saveState();
+    renderTabs();
+    renderClock();
+  });
+
+  el('endBtn').addEventListener('click', () => {
+    const a = getActive();
+    if (!a || !a.running) return;
+    a.elapsedBeforePauseSec = currentElapsedSec(a);
+    a.running = false;
+    a.runStartedAtMs = null;
+    saveState();
+    renderClock();
+  });
+
+  function lastMarkSec(a) {
+    if (a.operations.length === 0) return 0;
+    return a.operations[a.operations.length - 1].endSec;
+  }
+
+  function markSegment(category) {
+    const a = getActive();
+    if (!a || !a.running) return;
+    const nowSec = currentElapsedSec(a);
+    const startSec = lastMarkSec(a);
+    if (nowSec <= startSec) return;
+    const label = el('taskLabel').value.trim() || '(unlabeled)';
+    a.operations.push({ label, startSec, endSec: nowSec, category });
+    el('taskLabel').value = '';
+    saveState();
+    renderClock();
+    renderBreakdown();
+    renderTable();
+    el('taskLabel').focus();
+  }
+  el('markVA').addEventListener('click', () => markSegment('VA'));
+  el('markENVA').addEventListener('click', () => markSegment('ENVA'));
+  el('markNVA').addEventListener('click', () => markSegment('NVA'));
+
+  // ---------- Breakdown ----------
+  function totalsFor(a) {
+    const t = { VA: 0, ENVA: 0, NVA: 0 };
+    a.operations.forEach(op => { t[op.category] = (t[op.category] || 0) + (op.endSec - op.startSec); });
+    return t;
+  }
+
+  function renderBreakdown() {
+    const a = getActive();
+    el('breakdownAssemblyName').textContent = a ? a.name : '—';
+    if (!a) {
+      el('sumVA').innerHTML = '00:00:00<small> · 0%</small>';
+      el('sumENVA').innerHTML = '00:00:00<small> · 0%</small>';
+      el('sumNVA').innerHTML = '00:00:00<small> · 0%</small>';
+      el('sumTotal').textContent = '00:00:00';
+      el('totalHint').textContent = '0 operations logged';
+      el('barOuter').innerHTML = `<div class="bar-seg" style="width:100%;background:var(--line);"></div>`;
+      return;
+    }
+    const t = totalsFor(a);
+    const total = t.VA + t.ENVA + t.NVA;
+    const pct = v => total > 0 ? Math.round((v/total)*100) : 0;
+    el('sumVA').innerHTML = `${fmtHMS(t.VA)}<small> · ${pct(t.VA)}%</small>`;
+    el('sumENVA').innerHTML = `${fmtHMS(t.ENVA)}<small> · ${pct(t.ENVA)}%</small>`;
+    el('sumNVA').innerHTML = `${fmtHMS(t.NVA)}<small> · ${pct(t.NVA)}%</small>`;
+    el('sumTotal').textContent = fmtHMS(total);
+    el('totalHint').textContent = `${a.operations.length} operation${a.operations.length === 1 ? '' : 's'} logged`;
+
+    const barOuter = el('barOuter');
+    if (total <= 0) {
+      barOuter.innerHTML = `<div class="bar-seg" style="width:100%;background:var(--line);"></div>`;
+    } else {
+      barOuter.innerHTML = `
+        <div class="bar-seg" style="width:${pct(t.VA)}%;background:var(--va);" title="VA ${pct(t.VA)}%"></div>
+        <div class="bar-seg" style="width:${pct(t.ENVA)}%;background:var(--enva);" title="ENVA ${pct(t.ENVA)}%"></div>
+        <div class="bar-seg" style="width:${pct(t.NVA)}%;background:var(--nva);" title="NVA ${pct(t.NVA)}%"></div>
+      `;
+    }
+  }
+
+  // ---------- Table ----------
+  function renderTable() {
+    const a = getActive();
+    el('tableAssemblyName').textContent = a ? a.name : '—';
+    const table = el('logTable');
+    const empty = el('logEmpty');
+    const tbody = el('logTbody');
+    if (!a || a.operations.length === 0) {
+      table.style.display = 'none';
+      empty.style.display = 'block';
+      tbody.innerHTML = '';
+      return;
+    }
+    table.style.display = 'table';
+    empty.style.display = 'none';
+    tbody.innerHTML = a.operations.map((op, i) => {
+      const dur = fmtHMS(op.endSec - op.startSec);
+      const cell = cat => op.category === cat
+        ? `<td class="cat-fill ${cat.toLowerCase()}">${dur}</td>`
+        : `<td></td>`;
+      return `<tr>
+        <td>${i+1}</td>
+        <td class="label-cell">${escapeXml(op.label)}</td>
+        <td>${fmtHMS(op.startSec)}</td>
+        <td>${fmtHMS(op.endSec)}</td>
+        ${cell('VA')}${cell('ENVA')}${cell('NVA')}
+        <td><button class="btn-danger-text" data-remove="${i}">Remove</button></td>
+      </tr>`;
+    }).join('');
+    tbody.querySelectorAll('[data-remove]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        a.operations.splice(Number(btn.getAttribute('data-remove')), 1);
+        saveState();
+        renderBreakdown();
+        renderTable();
+      });
+    });
+  }
+
+  function renderAll() {
+    renderTabs();
+    renderClock();
+    renderBreakdown();
+    renderTable();
+  }
+
+  // ---------- Toast ----------
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = el('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+  }
+
+  // ---------- Excel export ----------
+  // The spreadsheet library is ~800KB — loaded on first export click instead
+  // of blocking the page on open, so the clock and lap buttons are usable
+  // immediately even on a slow connection.
+  let xlsxLoadPromise = null;
+  function ensureXlsxLoaded() {
+    if (typeof XLSX !== 'undefined') return Promise.resolve();
+    if (xlsxLoadPromise) return xlsxLoadPromise;
+    xlsxLoadPromise = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+      s.onload = () => resolve();
+      s.onerror = () => { xlsxLoadPromise = null; reject(new Error('load failed')); };
+      document.head.appendChild(s);
+    });
+    return xlsxLoadPromise;
+  }
+
+  async function exportExcel() {
+    if (assemblies.length === 0) { showToast('No assemblies to export yet.'); return; }
+    const exportBtn = el('exportBtn');
+    const originalLabel = exportBtn.textContent;
+    exportBtn.disabled = true;
+    exportBtn.textContent = 'Preparing…';
+    try {
+      await ensureXlsxLoaded();
+    } catch (e) {
+      showToast('Export library did not load — check your connection.');
+      exportBtn.disabled = false;
+      exportBtn.textContent = originalLabel;
+      return;
+    }
+    exportBtn.disabled = false;
+    exportBtn.textContent = originalLabel;
+
+    const wb = XLSX.utils.book_new();
+    const summaryRows = [['Assembly', 'Total Time', 'Total VA', 'Total ENVA', 'Total NVA']];
+
+    assemblies.forEach(a => {
+      const t = totalsFor(a);
+      const total = t.VA + t.ENVA + t.NVA;
+      summaryRows.push([a.name, fmtHMS(total), fmtHMS(t.VA), fmtHMS(t.ENVA), fmtHMS(t.NVA)]);
+
+      const rows = [['Operation', 'Start time', 'End time', 'VA', 'ENVA', 'NVA']];
+      a.operations.forEach(op => {
+        const dur = fmtHMS(op.endSec - op.startSec);
+        rows.push([
+          op.label,
+          fmtHMS(op.startSec),
+          fmtHMS(op.endSec),
+          op.category === 'VA' ? dur : '',
+          op.category === 'ENVA' ? dur : '',
+          op.category === 'NVA' ? dur : ''
+        ]);
+      });
+      rows.push([]);
+      rows.push(['Total Time', fmtHMS(total)]);
+      rows.push(['Total VA', fmtHMS(t.VA)]);
+      rows.push(['Total ENVA', fmtHMS(t.ENVA)]);
+      rows.push(['Total NVA', fmtHMS(t.NVA)]);
+
+      const ws = XLSX.utils.aoa_to_sheet(rows);
+      ws['!cols'] = [{ wch: 30 }, { wch: 12 }, { wch: 12 }, { wch: 10 }, { wch: 10 }, { wch: 10 }];
+      let sheetName = a.name.replace(/[\\\/\?\*\[\]:]/g, ' ').slice(0, 31) || 'Assembly';
+      // ensure unique sheet name
+      let base = sheetName, n = 1;
+      while (wb.SheetNames.includes(sheetName)) { sheetName = (base.slice(0, 28) + ' ' + (++n)); }
+      XLSX.utils.book_append_sheet(wb, ws, sheetName);
+    });
+
+    const summaryWs = XLSX.utils.aoa_to_sheet(summaryRows);
+    summaryWs['!cols'] = [{ wch: 30 }, { wch: 12 }, { wch: 12 }, { wch: 12 }, { wch: 12 }];
+    XLSX.utils.book_append_sheet(wb, summaryWs, 'Summary');
+    // move summary sheet first
+    wb.SheetNames.unshift(wb.SheetNames.pop());
+
+    const wbArray = XLSX.write(wb, { type: 'array', bookType: 'xlsx' });
+    const blob = new Blob([wbArray], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    const filename = `assembly-time-study-${new Date().toISOString().slice(0,10)}.xlsx`;
+
+    try {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      showToast('Saved.');
+    } catch (err) {
+      showToast('Could not save the file.');
+    }
+  }
+  el('exportBtn').addEventListener('click', exportExcel);
+
+  loadState();
+  renderAll();
+})();
+</script>
+</body>
+</html>
