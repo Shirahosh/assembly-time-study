@@ -1,0 +1,2379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAQp0lEQVR42u1be3RU9Z3//O5jHpn3K5lMBF9F3iQhAXlJEog8wktRggHFtohi8YFHxa6nttvTc2p1e7rtnu66PbsKgoq8BEKAqoCAtC62BQJxBZftWRIIkHcykwwzc+/97h+59zJDJsmEBCttf+fMyczk3ju/z+/7+T5/3x9DkkFEPGNMVt/7ATwBoBjAFAAKAA7fzKHN7QiAfQB+wxi7dC2mHgcRcerfYiLaQ0SNdPOORhVDcTy2+MHigDMAjDGmENE8ADviJC2r135TJZ+MCQSAj/t8H2Nsl7oIxBgjfQFU8Lz6eRuAeepNStz3N+MgVXic+toF4AHte8YYaQsgMMYkIipXwctxq/fXMjRMuxhj8zXMnGocJJX28wDEbiKq92VwKrZ5RDRPxcxrDJgC4BP1wpuZ8qmqBAAUMcaOcEQkAvgJAOFaw3gjZ0FE+utrHBo2AcBPiEhkqp//MwDTjVoADahCBI4xcBzX6/XodEk3av0B4AqAOwQAywAYVGoIA+qLFAVEBJ7nwRhLMCzRaBQAEA6HYbFYIAiCfo+2QPH3DzALJBXzMgHAAlXvld6kkqpEFEXpBKwCaW9vx/ETlaiqqkJV1Rc4d64aDY2NuHjxEgoLp+LX//JLWCwWKIoCnufR0tKCSCSKjIz0qyZclgdyITS3uACphlSKoqR0jSzL+ufP//BHWvP9lyl//CRyeTPIYLISL5rJancTOAMVFBXThQu1REQUi8WIiKi6upomTp5Kdw0dSU89vZr27z9AsiQnff5ADBCRPBALIEmS/v7TI7+jRYvKyJeRRaLRQla7m9xeP3nTA+QPDCazxUGz5yygxsamBPA1NTU0cfJUMqXZyelOJ9FoIYfLR7NK5lF5eUXS3+rnkAeEAdqEamtradVTz5LH5ydTml0H7fb6yeXJIF9GFhnTbDR7znxqaGggIqJoNNop+ZoamjSlkMwWB/kysvR7Pb5MSrM6yWr3UNmSZXT6zJkBZ0C/FkADv2//AcrOzSeDyapP3uXJ0F++jCwymm00u2Q+1V8DvqamhiZNKdDBx9/n8mSQx5dJ3vQAGUw2+tZdI+jt9e9QNBpNSS17G4xSdMTJjKBmmN58ax1eXPMSYjEJZrMZkiQlXCcIAtra2lBUWIB3NqyDx+OBJEkQBAHnz1/AosVlOHGiEjabFZLUfcZqNBpRV1ePvLxc7P/4t7Barf12l1x/XBzP8/jFP/8KTz39LAAGo9GYFHxzSwumTr0HG64Bf+FCLR5YtBjHjp+AzWbrEbwgCGhubsbd4/PxwdZNsNlsulCon0FKn1VAo/1/vrlW13WPL7MLdX0ZWSQYLHTvjBKd9pIkkSzL1NHeQTNnzSFeTEtK+2Tqc/eEKVRTcz5hDpoqXK869JkBsir5Q4cO48U1L8FsNoMxBkVRukispaUVRUUF2Pjeeng9noT44Be//BU+3rcfbre7C2uSqU9Odja2bn0ft9yShVgsBp7n0dzUjDlzF2Dd2xvAGIMsyzeWAZofvnjxEuXlTyCr3d2t5A0mK80smadbe0mWdSmdPfu/NOi2O8nhStc9RE+SHz9xClWrktcMZ0NDA82aPZc4wUS33zmUTp/u9A59jRO4vsb0HMfhZ6//E05VVcFsNieVfFtbG6ZPn4Z3VZ1XFAU8x+nXbtm6DXWX6iCKYrfJkCAIaAsGkZ09Bls3bcQgVfKiKKKhoRFlDy/D/gMHkZ6ejkuXLuKHP/oxYrHYjWOApnOffXaUMgKDkkou0c83dpGIoigUDoepoKiYLDZXUvZclbyd7p4whaqraxIkX1dXRzNmzSHRZNVthzc9QBabi7Z9sL3PgRLXlxyCiPBvb/w7WlpaumR0muSnFRZiw9tvweNxd0lsGGOorDyJL788DYPB0IU9jDGIgoCWlhbk5mRj65b3MWjQLbrk6+vrseThZTh48BCcDoduO7Rs8403foNIJNJrttlnN9jp7zlUnjyJDz/6GJY0S4LB0QxeYUEBNqxfq9M+fiIa1Sv27EVLS2tCYsNxHARBgCzLaGhqQlFRIbZt26QbvE7aN6Bs6TIcPnwEjjjw2uKmpZlx9PPPsW/fgT4ZxD7ZgO3bd3aRvqBKrLBwKt59Z11S8BrIjo4OHDp4CKIodpae1EUIh8NoamqC3W7Dj3/0CnZu34pAZiYkSbqq80uX4dNPu4KPZ2gkEsUH23f0KTgSUjF8PM8jHL6CffsPJBguLcgpKizAxnfXdyt5SZLA8zyOHTuO02fOwGQyIhy+gmg0ApvNhpycbMyfNxcL778PQ4Z8KyHKbGltxdJHHsWhQ4fhcjoR68ZlyrICi8WCffv349y5c7j11luTCuK6FoAxhq+++gpffXVW111BENDaqln7tfC4PZ0xAscllLt4ntclXl6xG/WXL8Kb7sfo0SMxc8a9KC6ejvy8PJhMRh04x3F6bLF69Qs4cOATuFyubsF3solDOByG2ZzWp3ggpQUAgGPHjiMUCsFiSQPHcWhrbUNxcRE2vL0Wbrdq8FTd0ypAABAMBnH08z+gomIPPvzoIzz3/AuYN6cE48bl67F8PHCe5yHLCniew5tvrsV7GzfC5XL1GCzxPI8rV64gEAhg47vrcccdd+guu99uUHMpzzz7HHGiifyBwWQ026hk7gJqaGxMCG+1EQwGaf+BT+gfXv4BTZw8ldxePwEcrXr62S7PvjZw0YKluro6GjZidLfBlvbypgfIanfTkKGj6Nix430OhnplgGaoamsvwWwyo7W1FdOmFWHD22/pYaxWzzt95gw2b96CDz/ch//+8kt0dHTAYDDAbDbB5fFhbkkJFEWBLMsQRTFpiUtLsj7YvhNnz/4ZLpej2ySp0zaFEcgKYNN7G5Cbm5Mwn36rgKb/siyjqbkJ7cEgSuaWYP26TtprLqq9vR2vvf5zrF23HnV1dTAYDDAYDLDb7aqVv4Lhw4Zh0uSJ4DiuR2pyasS4e/ce8DyH7pJ1QRDQ3t6OzEAmNm18B7k5Ofp8NBuQUg0xlQwwFovRXcNHUUFRMTWqtNcrOdU1NG36TOIEMzld6XoVJ56igtFCz7+wpld6av87daqK/IHB5HSndxspmtLsNOSuEXTiRCUREUUinfNpbW2lJ1Z+jxqbmlIq5aUUB4TDYRQVFGDT++/C7XYjGo1CFEWcO1eNhQ+W4vCnR+D1esDxHGRZTojwFEWBJc2COSWzE4xqTwb3wCcH0dTUlEBlxlincQVDY2MTRo0cgV27tiM7ewxisRgMBhGh9nYse/S72LmrAmnmtIHLBSRJ0guX2t//O3eOxt09iQwmW7f5vMeXSRabi8ZPmEIdHR0pZZzRaIxmzp6rl8c0RlntbjKYrOTzZ9HTz6ymy5frEpgYDIZo8UNLCZyBcsaO03+vNwakZC14ngcBuoGprq5B6eIlqKr6Ag6HvVsXxRhDJBLBrFkzYDabe6ztS5IEjuNQVfUFTp2qQlpaGiKRCCKRCEwmE4aPGIbCe6aitPRB5Ofn6feIoohQKITHHl+JneXlcDgcsFqsMIiGgYkDdCrLcgL4U6eqYLVaewQvSRK8Xi/KFpcmDU/jd340un/08ceoPV8Np9uL22+/HQUFU1AyuwQTJ4zXjaosd/Y/aIZwxeMrsX3HTricLjQ3NyMrKwu8wKe0mSOkqCbgeb4T/ENLcfLUqR7Ba1a6sbERzz37DIYNG6qHpUSkv9e8QSQSwbHjJ7B3715s3rINyx9bgYX3L8C4cfnw+XwJwRJjDIwBHMejPdSO5Ssex/ad5XDYHbqLHTN6lH59ry4x1VpgS0sLTZpcQEazPaUanmi00L0zSygUaidZrQbF5+mSJNEf//Qn+umrP6OCwunkDwwmgKOlj3y7i2eQJEmfh+YpgsEgPbjoIRKNV+sCHl8m2RweqqjYk3JdIGUVIAKCoRBMJkOPsbYgCGhta0Ne3lise+s/YLGk6ZLjeR4Xamuxbdt2VOzegxOVlWhpboEoijCbzXA4Pbh/wXwoRJBUnx4fM2jMCYVC+PZ3lmNn+W64XE5IkqSrnN/vR17+WD2mGCAv0LnqP3jlRyQarV02PRJqgWYbTZh0D50/fyHBaxAR/fpf36A7hwwjXjR3bn+pcYI3PUB2p5eGj8ym2osXk1rveMk/sGhxl2qyNz1AotFKj61Y2adwOMV6QKd/XnjfAjgd9i6VnPiK0NjcHGzb8j6ysgKIxWJ6yrz04Uex+rkXUF/fALfbDYvFAo5BZRMhEo2isGAqMv1+vXqUTPLfXb4CO8sr4HYnJkhEhLQ0Mx54cGGv8UafCyI8z0NRFIzJHoPi4ukId3QkuDMNfG5uDrZs2ohAIBBXxmpA6eKl2LxlK1wuJwRBgCRJqge4ql6iIGDGjOIuk48Hv3z5E9ixswIupzMBPMdxCHd0YPz4cZhWWNinngIudRvQ+dBV31sJq9Wqs+Ba8PFlrPq6epQteQSHDx/WU9prJcMYQzQaxW233YaJEyck6G48+MdWPIEd5eVwOrtWhBgYBFHEqidXwmAQkzK03wugJSmTJ09CWdlDqkE0XQW/ORF8XX09ypY+gk+P9FTG6nxuJBJF8fRpyEhP1+l/FXw7lq94Ajt27Er6HJ7nEWoPYfasmZg7t0TPJm/YxoiiKHT+/AXKGTuewAw0aUqBbvC0sPTy5cs0rXhmZ+jai8t0e/3k9mbS0aOf68brWldnMCZ/jtvrJ4fLR7ffOZS+PH36ujZG+rw3qP3Anr2/pYKiYqqtre1Sty+cNiMl8L6MLOIEMz256ukuHSDBYIjuf6CUBIOlW/BuXyaZLU7atHnrdTdOXNfmqPY+qro47Yfr6utp2vTUwZvMdhqbfzfV1dUlBErBYJAWPlja7cap1n/Ai2Z69dXX+tU10u8GCU1ily/XUfG9s0k0WnoF700PUJrVSUOGjtQ7PrR4QaN9d5L3+DLJ7fUTL5rplR/+43XRfsAWQLMJVyIRmlUyjwCBMrMG9wreYnPRXUNHUuXJU9ektEFaVFrW7SJqAZPF7qbXXv+5Dr4/nSL9ZoCiKCTJMpXvqqDs3DwymKx6S0t34IcOG0UnT57sAr70oSVJ1cd7TYvMlq0fXN1x/kv3CMX/7/z5C7TyyVXkdKd3aZLSwA8bPpoqKyuTgjfGgdebpLx+MlucZHf66JFl36H/OXt2QDvFbkib3MFDh2lRaRl5fJl6q5vZ6qShw0bpNTwNfCgUotLFS8hksZM/MFhfMJvDQ6LRQk5PBs2Zfx/t3rP3m9sm112j5O8/+y96cc33aXR2Ho0clUOVlScTDF5DQyPNnX8/gYlkc7iJF836guXkjqOnnllNBw8eSjC4A90oyYjodwAmoZfDUNfTKqtd39TYhJgkISMjXd8BikajeP7Fl1BevhuZmX54PW7cMugWjBg+HDk5Y5CTnQ2Hw5Gw98fzA3aMQcP6e0ZEawD8VE35blizdLJG6GAwCLPZDCLAaDQkKcMpAEOf9vtTHJLaNP3y19Yun8qWtbZgAAPHsa+lXZ4D0AjgqApcvhG/GK8Oyc4RaC9tc5TnuRsFHrh6Au4ogMa/H5lRD00dAbBQtQFSHE3+2sBLKsaFjLEjRMRzjDFZPUK2C53n6sTeDk/cpENRse1SD1AKjDH57wcn4wzS3+TRWS7OUpMKnlPVYSaAvQCa1AfdTIcpOXXOTSqGmRp4xpiige/W5/8tHZ//f5XPpK6VRBj6AAAAAElFTkSuQmCC">
+<title>SANDVIK — Assembly Time Study (VA / NVA / ENVA)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ==========================================================================
+     SANDVIK INDUSTRIAL DESIGN SYSTEM & TOKENS
+     Precision Scandinavian heavy-engineering palette, high shop-floor contrast
+     ========================================================================== */
+  :root {
+    --bg-canvas: #ECEEF0;
+    --bg-surface: #FFFFFF;
+    --bg-sub: #F6F7F8;
+    --bg-input: #F4F6F7;
+    --ink-primary: #14181B;
+    --ink-secondary: #4D5761;
+    --ink-muted: #76828E;
+    --border-subtle: #D5DCE0;
+    --border-strong: #9EA9B1;
+
+    /* Sandvik Signature Steel & Industrial Orange */
+    --sandvik-charcoal: #181D21;
+    --sandvik-steel: #273036;
+    --sandvik-steel-hover: #323D45;
+    --sandvik-orange: #FF6A00;
+    --sandvik-orange-dark: #D95700;
+    --sandvik-orange-soft: #FFF0E5;
+
+    /* Lean Time-Study Semantic Categories */
+    --va: #157F4D;
+    --va-hover: #106A3F;
+    --va-soft: #E3F5EC;
+    --va-border: #8CD3B0;
+
+    --enva: #B57B00;
+    --enva-hover: #966500;
+    --enva-soft: #FDF3DC;
+    --enva-border: #E5C26B;
+
+    --nva: #C23528;
+    --nva-hover: #A3291E;
+    --nva-soft: #FBE6E4;
+    --nva-border: #E8A29B;
+
+    --shadow-panel: 0 1px 2px rgba(20, 24, 27, 0.05), 0 4px 12px rgba(20, 24, 27, 0.03);
+    --radius-sm: 3px;
+    --radius-md: 4px;
+    --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  :root[data-theme="dark"] {
+    --bg-canvas: #101316;
+    --bg-surface: #171C20;
+    --bg-sub: #1E2429;
+    --bg-input: #121619;
+    --ink-primary: #EDF1F4;
+    --ink-secondary: #A6B1BA;
+    --ink-muted: #73808B;
+    --border-subtle: #2A3239;
+    --border-strong: #434E57;
+
+    --sandvik-charcoal: #0C0F12;
+    --sandvik-steel: #232B31;
+    --sandvik-steel-hover: #2E3840;
+    --sandvik-orange: #FF7B1C;
+    --sandvik-orange-dark: #FF6A00;
+    --sandvik-orange-soft: #362010;
+
+    --va: #38C17F;
+    --va-hover: #2DA86D;
+    --va-soft: #122E21;
+    --va-border: #255E43;
+
+    --enva: #E5AC2E;
+    --enva-hover: #CC9621;
+    --enva-soft: #31260D;
+    --enva-border: #634D18;
+
+    --nva: #EB685C;
+    --nva-hover: #D95347;
+    --nva-soft: #361714;
+    --nva-border: #6B2B25;
+
+    --shadow-panel: 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Fixed global box-sizing reset */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.48;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ==========================================================================
+     TOP SANDVIK COMMAND BAR
+     ========================================================================== */
+  .brand-topbar {
+    background-color: var(--sandvik-charcoal);
+    color: #FFFFFF;
+    border-bottom: 3px solid var(--sandvik-orange);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+
+  .brand-topbar-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .brand-identity {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .sandvik-logo-lockup {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .sandvik-logo-img {
+    height: 30px;
+    width: auto;
+    display: block;
+    /* Converts black-on-white logo image into crisp white-on-transparent for dark topbar */
+  }
+
+  .brand-divider {
+    width: 1px;
+    height: 26px;
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .app-title-block h1 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #FFFFFF;
+    line-height: 1.2;
+  }
+
+  .app-title-block .sub {
+    font-size: 11px;
+    color: #A6B1BA;
+    font-family: var(--font-mono);
+    letter-spacing: 0.02em;
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .station-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-sm);
+    padding: 5px 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #D5DCE0;
+  }
+
+  .station-pill input {
+    background: transparent;
+    border: none;
+    color: #FFFFFF;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    width: 130px;
+    padding: 0;
+  }
+
+  .station-pill input:focus {
+    outline: none;
+    border-bottom: 1px solid var(--sandvik-orange);
+  }
+
+  .station-pill input::placeholder {
+    color: #7D8994;
+  }
+
+  .btn-theme {
+    background: rgba(255, 255, 255, 0.08);
+    color: #E5EAEE;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 7px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    min-height: 36px;
+  }
+
+  .btn-theme:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  .btn-export {
+    background: var(--sandvik-orange);
+    color: #FFFFFF;
+    border: 1px solid var(--sandvik-orange);
+    padding: 8px 16px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    min-height: 36px;
+    box-shadow: 0 2px 6px rgba(255, 106, 0, 0.3);
+  }
+
+  .btn-export:hover:not(:disabled) {
+    background: var(--sandvik-orange-dark);
+  }
+
+  /* ==========================================================================
+     MAIN WORKSPACE FRAME & TECHNICAL PANELS
+     ========================================================================== */
+  .workspace {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 18px 20px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .panel {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-panel);
+    position: relative;
+  }
+
+  .panel-header {
+    padding: 11px 16px;
+    background: var(--bg-sub);
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    border-top-left-radius: var(--radius-md);
+    border-top-right-radius: var(--radius-md);
+  }
+
+  .panel-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .panel-title::before {
+    content: "";
+    display: inline-block;
+    width: 3px;
+    height: 13px;
+    background: var(--sandvik-orange);
+    border-radius: 1px;
+  }
+
+  .panel-meta {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-secondary);
+  }
+
+  .panel-body {
+    padding: 16px;
+  }
+
+  /* ==========================================================================
+     WORK-ORDER / ASSEMBLY TABS BAR
+     ========================================================================== */
+  .assembly-bar {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 16px;
+  }
+
+  .assembly-tabs-list {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    flex: 1;
+  }
+
+  .assembly-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-sub);
+    color: var(--ink-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    user-select: none;
+    min-height: 38px;
+  }
+
+  .assembly-tab:hover {
+    border-color: var(--ink-primary);
+    color: var(--ink-primary);
+  }
+
+  .assembly-tab.active {
+    background: var(--sandvik-steel);
+    color: #FFFFFF;
+    border-color: var(--sandvik-steel);
+    box-shadow: inset 0 -2px 0 var(--sandvik-orange);
+  }
+
+  .assembly-tab .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ink-muted);
+    flex-shrink: 0;
+  }
+
+  .assembly-tab.running .status-dot {
+    background: #2CE68A;
+    box-shadow: 0 0 0 3px rgba(44, 230, 138, 0.25);
+    animation: pulseDot 1.6s infinite;
+  }
+
+  @keyframes pulseDot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.55; transform: scale(0.85); }
+  }
+
+  .assembly-tab .tab-time {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 2px;
+    background: rgba(128, 128, 128, 0.14);
+    color: inherit;
+  }
+
+  .assembly-tab.active .tab-time {
+    background: rgba(255, 255, 255, 0.14);
+    color: #E2E8EC;
+  }
+
+  .assembly-tab .tab-del {
+    margin-left: 2px;
+    width: 20px;
+    height: 20px;
+    border-radius: 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    opacity: 0.65;
+    transition: opacity 0.12s, background 0.12s;
+  }
+
+  .assembly-tab .tab-del:hover {
+    opacity: 1;
+    background: rgba(220, 53, 69, 0.25);
+    color: #FF8A80;
+  }
+
+  .new-assembly-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .new-assembly-form input {
+    background: var(--bg-input);
+    border: 1px solid var(--border-strong);
+    color: var(--ink-primary);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    width: 240px;
+    max-width: 100%;
+    min-height: 38px;
+  }
+
+  .new-assembly-form input:focus {
+    outline: none;
+    border-color: var(--sandvik-orange);
+    box-shadow: 0 0 0 2px var(--sandvik-orange-soft);
+  }
+
+  /* ==========================================================================
+     BUTTONS & INTERACTIVE CONTROLS
+     ========================================================================== */
+  button {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 13px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    padding: 9px 15px;
+    cursor: pointer;
+    transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.06s ease, opacity 0.12s ease;
+  }
+
+  button:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  button:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+
+  .btn-secondary {
+    background: var(--bg-sub);
+    border-color: var(--border-strong);
+    color: var(--ink-primary);
+    min-height: 38px;
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    border-color: var(--ink-primary);
+    background: var(--bg-input);
+  }
+
+  .btn-start {
+    background: var(--va);
+    color: #FFFFFF;
+    border-color: var(--va);
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 11px 18px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-start:hover:not(:disabled) {
+    background: var(--va-hover);
+  }
+
+  .btn-stop {
+    background: var(--sandvik-steel);
+    color: #FFFFFF;
+    border-color: var(--sandvik-steel);
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 11px 18px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-stop:hover:not(:disabled) {
+    background: var(--nva);
+    border-color: var(--nva);
+  }
+
+  /* ==========================================================================
+     LIVE CAPTURE & CHRONOMETER CONSOLE
+     ========================================================================== */
+  .capture-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  @media (max-width: 880px) {
+    .capture-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .chronometer-unit {
+    background: var(--sandvik-charcoal);
+    color: #FFFFFF;
+    border-radius: var(--radius-md);
+    border: 1px solid #2E373E;
+    padding: 14px 18px;
+    min-width: 270px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Subtle industrial corner calibration ticks */
+  .chronometer-unit::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--border-strong);
+  }
+
+  .chronometer-unit.is-running::before {
+    background: #2CE68A;
+  }
+
+  .chrono-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #9AA6B0;
+  }
+
+  .chrono-badge {
+    padding: 2px 6px;
+    border-radius: 2px;
+    font-weight: 700;
+    font-size: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #D5DCE0;
+  }
+
+  .chronometer-unit.is-running .chrono-badge {
+    background: rgba(44, 230, 138, 0.18);
+    color: #4AEF9E;
+  }
+
+  .clock-readout {
+    font-family: var(--font-mono);
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    line-height: 1.1;
+    color: #FFFFFF;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .chrono-sub-row {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: #A6B1BA;
+  }
+
+  .chrono-sub-row strong {
+    color: var(--sandvik-orange);
+    font-weight: 600;
+  }
+
+  .capture-controls-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .session-action-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .transport-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .operation-input-group {
+    flex: 1;
+    min-width: 250px;
+  }
+
+  .operation-input-group label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    margin-bottom: 5px;
+  }
+
+  .operation-input-group input {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1.5px solid var(--border-strong);
+    color: var(--ink-primary);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    min-height: 44px;
+  }
+
+  .operation-input-group input:focus {
+    outline: none;
+    border-color: var(--sandvik-orange);
+    background: var(--bg-surface);
+  }
+
+  /* Quick-tap shop-floor preset chips */
+  .preset-chips-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .preset-label {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--ink-muted);
+    margin-right: 2px;
+  }
+
+  .preset-chip {
+    background: var(--bg-sub);
+    border: 1px solid var(--border-subtle);
+    color: var(--ink-secondary);
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 2px;
+    min-height: 30px;
+  }
+
+  .preset-chip:hover {
+    border-color: var(--sandvik-orange);
+    color: var(--ink-primary);
+    background: var(--sandvik-orange-soft);
+  }
+
+  /* Tactile VA / ENVA / NVA Lap Buttons */
+  .lap-buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  @media (max-width: 680px) {
+    .lap-buttons-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .lap-card-btn {
+    padding: 16px 16px;
+    border-radius: var(--radius-md);
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    position: relative;
+    min-height: 76px;
+    border-width: 2px;
+    border-style: solid;
+  }
+
+  .lap-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+
+  .lap-card-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+
+  .lap-kbd {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 2px;
+    background: rgba(0, 0, 0, 0.08);
+  }
+
+  :root[data-theme="dark"] .lap-kbd {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .lap-card-desc {
+    font-size: 12px;
+    font-weight: 400;
+    opacity: 0.92;
+    line-height: 1.35;
+  }
+
+  .lap-card-btn.va {
+    background: var(--va-soft);
+    border-color: var(--va);
+    color: var(--va);
+  }
+
+  .lap-card-btn.va:hover:not(:disabled) {
+    background: var(--va);
+    color: #FFFFFF;
+  }
+
+  .lap-card-btn.enva {
+    background: var(--enva-soft);
+    border-color: var(--enva);
+    color: var(--enva);
+  }
+
+  .lap-card-btn.enva:hover:not(:disabled) {
+    background: var(--enva);
+    color: #FFFFFF;
+  }
+
+  .lap-card-btn.nva {
+    background: var(--nva-soft);
+    border-color: var(--nva);
+    color: var(--nva);
+  }
+
+  .lap-card-btn.nva:hover:not(:disabled) {
+    background: var(--nva);
+    color: #FFFFFF;
+  }
+
+  .flow-guidance {
+    margin-top: 10px;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* ==========================================================================
+     LEAN BREAKDOWN & VALUE-ADDED RATIO STRIP
+     ========================================================================== */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  @media (max-width: 780px) {
+    .kpi-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 440px) {
+    .kpi-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .kpi-card {
+    background: var(--bg-sub);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    border-left-width: 4px;
+  }
+
+  .kpi-card.va { border-left-color: var(--va); }
+  .kpi-card.enva { border-left-color: var(--enva); }
+  .kpi-card.nva { border-left-color: var(--nva); }
+  .kpi-card.total { border-left-color: var(--sandvik-steel); }
+
+  .kpi-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-secondary);
+    margin-bottom: 4px;
+  }
+
+  .kpi-value {
+    font-family: var(--font-mono);
+    font-size: 19px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .kpi-card.va .kpi-value { color: var(--va); }
+  .kpi-card.enva .kpi-value { color: var(--enva); }
+  .kpi-card.nva .kpi-value { color: var(--nva); }
+  .kpi-card.total .kpi-value { color: var(--ink-primary); }
+
+  .kpi-pct {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+  }
+
+  .stacked-bar-wrap {
+    margin-top: 14px;
+  }
+
+  .stacked-bar {
+    height: 24px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    display: flex;
+  }
+
+  .bar-segment {
+    height: 100%;
+    transition: width 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #FFFFFF;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .bar-legend {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+    font-size: 11.5px;
+    color: var(--ink-secondary);
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .legend-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+  }
+
+  /* ==========================================================================
+     OPERATION LOG DATA TABLE
+     ========================================================================== */
+  .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  table.log-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 680px;
+  }
+
+  table.log-table thead th {
+    background: var(--bg-sub);
+    color: var(--ink-secondary);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-align: left;
+    padding: 9px 12px;
+    border-bottom: 1.5px solid var(--border-strong);
+    white-space: nowrap;
+  }
+
+  table.log-table tbody td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  table.log-table tbody tr:hover {
+    background: var(--bg-sub);
+  }
+
+  table.log-table tbody td.op-desc-cell {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 13.5px;
+    white-space: normal;
+    min-width: 200px;
+  }
+
+  .cat-cell {
+    font-weight: 700;
+    border-radius: 2px;
+  }
+
+  .cat-cell.va {
+    background: var(--va-soft);
+    color: var(--va);
+  }
+
+  .cat-cell.enva {
+    background: var(--enva-soft);
+    color: var(--enva);
+  }
+
+  .cat-cell.nva {
+    background: var(--nva-soft);
+    color: var(--nva);
+  }
+
+  .cat-select {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 6px;
+    border-radius: 2px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    cursor: pointer;
+  }
+
+  .btn-row-remove {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--nva);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 2px;
+  }
+
+  .btn-row-remove:hover {
+    background: var(--nva-soft);
+    border-color: var(--nva-border);
+  }
+
+  /* ==========================================================================
+     EMPTY STATES, FOOTER & CUSTOM MODAL/TOAST
+     ========================================================================== */
+  .empty-state {
+    padding: 36px 20px;
+    text-align: center;
+    color: var(--ink-secondary);
+  }
+
+  .empty-state .empty-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink-primary);
+    margin-bottom: 5px;
+  }
+
+  .empty-state .empty-sub {
+    font-size: 13px;
+    max-width: 48ch;
+    margin: 0 auto;
+  }
+
+  .footer-spec {
+    margin-top: 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* Custom confirmation dialog (never using window.confirm/alert) */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(12, 15, 18, 0.62);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-top: 3px solid var(--sandvik-orange);
+    border-radius: var(--radius-md);
+    max-width: 420px;
+    width: 100%;
+    padding: 20px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  }
+
+  .modal-box h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: var(--ink-primary);
+  }
+
+  .modal-box p {
+    margin: 0 0 18px;
+    font-size: 13.5px;
+    color: var(--ink-secondary);
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  .btn-danger-solid {
+    background: var(--nva);
+    color: #FFFFFF;
+    border-color: var(--nva);
+  }
+
+  .btn-danger-solid:hover {
+    background: var(--nva-hover);
+  }
+
+  /* Toast Notification */
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: var(--sandvik-charcoal);
+    color: #FFFFFF;
+    border-left: 4px solid var(--sandvik-orange);
+    padding: 11px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+    z-index: 90;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ==========================================================================
+     PARALLEL MULTI-ASSEMBLY MONITOR & FLEET CONTROLS
+     ========================================================================== */
+  .fleet-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px 16px;
+    background: var(--bg-sub);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .fleet-status-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .fleet-badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 2px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-strong);
+    color: var(--ink-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .fleet-badge.active-fleet {
+    background: var(--va-soft);
+    border-color: var(--va);
+    color: var(--va);
+  }
+
+  .fleet-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn-fleet {
+    font-size: 12px;
+    padding: 6px 12px;
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .parallel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 12px;
+  }
+
+  .parallel-card {
+    background: var(--bg-sub);
+    border: 1.5px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .parallel-card.is-selected {
+    border-color: var(--sandvik-orange);
+    box-shadow: 0 0 0 1px var(--sandvik-orange);
+  }
+
+  .parallel-card.is-running {
+    border-left: 4px solid #2CE68A;
+  }
+
+  .pcard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pcard-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .pcard-name {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--ink-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+
+  .pcard-name:hover {
+    color: var(--sandvik-orange);
+  }
+
+  .pcard-timers {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    background: var(--sandvik-charcoal);
+    color: #FFFFFF;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+  }
+
+  .pcard-cycle {
+    font-size: 20px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pcard-lap {
+    font-size: 11.5px;
+    color: #A6B1BA;
+  }
+
+  .pcard-lap strong {
+    color: var(--sandvik-orange);
+  }
+
+  .pcard-op-input {
+    width: 100%;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    color: var(--ink-primary);
+    border-radius: var(--radius-sm);
+    padding: 7px 10px;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    min-height: 34px;
+  }
+
+  .pcard-op-input:focus {
+    outline: none;
+    border-color: var(--sandvik-orange);
+  }
+
+  .pcard-lap-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .pcard-lap-btn {
+    padding: 7px 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+    border-width: 1.5px;
+    border-style: solid;
+    text-align: center;
+    min-height: 34px;
+  }
+
+  .pcard-lap-btn.va { background: var(--va-soft); border-color: var(--va); color: var(--va); }
+  .pcard-lap-btn.va:hover:not(:disabled) { background: var(--va); color: #FFFFFF; }
+  .pcard-lap-btn.enva { background: var(--enva-soft); border-color: var(--enva); color: var(--enva); }
+  .pcard-lap-btn.enva:hover:not(:disabled) { background: var(--enva); color: #FFFFFF; }
+  .pcard-lap-btn.nva { background: var(--nva-soft); border-color: var(--nva); color: var(--nva); }
+  .pcard-lap-btn.nva:hover:not(:disabled) { background: var(--nva); color: #FFFFFF; }
+
+  .pcard-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    padding-top: 4px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .pcard-mini-btn {
+    font-size: 11.5px;
+    padding: 5px 10px;
+    min-height: 30px;
+  }
+</style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       SANDVIK CORPORATE TOP COMMAND HEADER
+       ======================================================================== -->
+  <header class="brand-topbar">
+    <div class="brand-topbar-inner">
+      <div class="brand-identity">
+        <!-- Official Sandvik Logo Image -->
+        <div class="sandvik-logo-lockup" aria-label="SANDVIK">
+          <img src="data:image/png;base64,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" alt="SANDVIK Logo" class="sandvik-logo-img">
+        </div>
+        <div class="brand-divider"></div>
+        <div class="app-title-block">
+          <h1>Assembly Time Study — VA / NVA / ENVA</h1>
+          <div class="sub">MINING &amp; ROCK SOLUTIONS · PARALLEL LEAN CHRONOMETER</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="station-pill" title="Optional bay/station tag included in Excel export">
+          <span>BAY / LINE:</span>
+          <input type="text" id="stationMetaInput" placeholder="e.g. Pune Bay 04" maxlength="32">
+        </div>
+        <button type="button" class="btn-theme" id="themeToggleBtn" title="Switch Light / Dark Shop-Floor Theme">
+          <span id="themeIcon">◐</span>
+          <span id="themeLabel">Dark Mode</span>
+        </button>
+        <button type="button" class="btn-export" id="exportBtn">
+          <span>⬇ Export .XLSX</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN WORKSPACE
+       ======================================================================== -->
+  <main class="workspace">
+
+    <!-- 1. ASSEMBLY / WORK-ORDER TABS & FLEET CONTROL BAR -->
+    <section class="panel" aria-label="Assembly Work Orders">
+      <div class="assembly-bar">
+        <div class="assembly-tabs-list" id="assemblyTabs"></div>
+        <div class="new-assembly-form">
+          <input type="text" id="newAssemblyName" placeholder="New assembly, e.g. HSI Feed Chute" maxlength="48">
+          <button type="button" class="btn-secondary" id="addAssemblyBtn">+ Add Assembly</button>
+        </div>
+      </div>
+      <div class="fleet-toolbar">
+        <div class="fleet-status-group">
+          <span class="fleet-badge" id="fleetRunningBadge">0 RUNNING</span>
+          <span style="font-size:12px;color:var(--ink-secondary);">Run multiple assemblies concurrently and log laps directly from the Parallel Monitor below.</span>
+        </div>
+        <div class="fleet-actions">
+          <button type="button" class="btn-secondary btn-fleet" id="startAllBtn" title="Start or resume all assembly clocks simultaneously">▶ Start All</button>
+          <button type="button" class="btn-secondary btn-fleet" id="pauseAllBtn" title="Pause all running assembly clocks">■ Pause All</button>
+          <button type="button" class="btn-secondary btn-fleet" id="toggleParallelBtn">▾ Hide Parallel Monitor</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1B. SIMULTANEOUS PARALLEL MONITOR MATRIX -->
+    <section class="panel" id="parallelMonitorPanel" aria-label="Simultaneous Parallel Studies">
+      <div class="panel-header">
+        <div class="panel-title">Parallel Multi-Assembly Monitor</div>
+        <div class="panel-meta" id="parallelPanelMeta">SIMULTANEOUS LIVE CAPTURE</div>
+      </div>
+      <div class="panel-body" id="parallelMonitorBody">
+        <div class="parallel-grid" id="parallelGrid"></div>
+      </div>
+    </section>
+
+    <!-- 2. LIVE CHRONOMETER & TACTILE LAP CONSOLE -->
+    <section class="panel" aria-label="Live Capture Console">
+      <div class="panel-header">
+        <div class="panel-title">Live Capture Console</div>
+        <div class="panel-meta" id="statusHint">SELECT OR ADD AN ASSEMBLY</div>
+      </div>
+      <div class="panel-body">
+        <div class="empty-state" id="noAssemblyState">
+          <div class="empty-title">No Assembly Work Order Selected</div>
+          <div class="empty-sub">Add an assembly above (for example, <strong>"HSI Feed Chute"</strong> or <strong>"VSI Rotor Assembly"</strong>) to initialize its continuous time-study clock.</div>
+        </div>
+
+        <div id="clockControlsWrap" style="display:none;">
+          <div class="capture-grid">
+            <!-- Industrial Digital Chronometer -->
+            <div class="chronometer-unit" id="chronometerUnit">
+              <div class="chrono-top-row">
+                <span>ASSEMBLY CYCLE</span>
+                <span class="chrono-badge" id="chronoStateBadge">READY</span>
+              </div>
+              <div class="clock-readout" id="clockDisplay">00:00:00</div>
+              <div class="chrono-sub-row">
+                <span>ACTIVE LAP: <strong id="currentLapDisplay">00:00:00</strong></span>
+                <span id="clockAssemblyTag">—</span>
+              </div>
+            </div>
+
+            <!-- Transport & Current Operation Controls -->
+            <div class="capture-controls-col">
+              <div class="session-action-row">
+                <div class="transport-buttons">
+                  <button type="button" class="btn-start" id="startBtn">▶ Start Clock</button>
+                  <button type="button" class="btn-stop" id="endBtn" disabled>■ End Session</button>
+                </div>
+                <div class="operation-input-group">
+                  <label for="taskLabel">
+                    <span>Current Operation Description</span>
+                    <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted);">Shortcuts: [1] VA · [2] ENVA · [3] NVA</span>
+                  </label>
+                  <input type="text" id="taskLabel" placeholder="e.g. Side 1 liner positioning, crane lift, M24 torque tightening...">
+                </div>
+              </div>
+
+              <!-- Shop-floor rapid operation preset chips -->
+              <div class="preset-chips-row">
+                <span class="preset-label">QUICK TAGS:</span>
+                <button type="button" class="preset-chip" data-preset="Fit & Align">Fit &amp; Align</button>
+                <button type="button" class="preset-chip" data-preset="Fastening / Torque">Fastening / Torque</button>
+                <button type="button" class="preset-chip" data-preset="Crane / Material Handling">Crane / Material Handling</button>
+                <button type="button" class="preset-chip" data-preset="Tool Setup / Changeover">Tool Setup / Changeover</button>
+                <button type="button" class="preset-chip" data-preset="Dimensional / QA Inspection">Dimensional / QA Inspection</button>
+                <button type="button" class="preset-chip" data-preset="Waiting / Material Delay">Waiting / Material Delay</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tactile VA / ENVA / NVA Lap Buttons -->
+          <div class="lap-buttons-grid">
+            <button type="button" class="lap-card-btn va" id="markVA" disabled>
+              <div class="lap-card-top">
+                <span class="lap-card-title">Lap → VA</span>
+                <span class="lap-kbd">KEY 1</span>
+              </div>
+              <span class="lap-card-desc">Value-Added — directly transforms or assembles the product</span>
+            </button>
+
+            <button type="button" class="lap-card-btn enva" id="markENVA" disabled>
+              <div class="lap-card-top">
+                <span class="lap-card-title">Lap → ENVA</span>
+                <span class="lap-kbd">KEY 2</span>
+              </div>
+              <span class="lap-card-desc">Essential Non-Value-Added — required by process/safety, no transformation</span>
+            </button>
+
+            <button type="button" class="lap-card-btn nva" id="markNVA" disabled>
+              <div class="lap-card-top">
+                <span class="lap-card-title">Lap → NVA</span>
+                <span class="lap-kbd">KEY 3</span>
+              </div>
+              <span class="lap-card-desc">Non-Value-Added (Waste) — waiting, searching, walking, rework</span>
+            </button>
+          </div>
+
+          <div class="flow-guidance">
+            <span>Continuous Study Mode: Tapping a category logs the current operation and immediately starts timing the next segment without stopping the master clock.</span>
+            <span>Use <strong>End Session</strong> to pause or conclude timing.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LEAN BREAKDOWN & VALUE-ADDED RATIO PANEL -->
+    <section class="panel" aria-label="Time Study Breakdown">
+      <div class="panel-header">
+        <div class="panel-title">Lean Cycle Breakdown — <span id="breakdownAssemblyName" style="color:var(--sandvik-orange);">—</span></div>
+        <div class="panel-meta" id="totalHint">0 OPERATIONS LOGGED</div>
+      </div>
+      <div class="panel-body">
+        <div class="kpi-grid">
+          <div class="kpi-card va">
+            <div class="kpi-label">Total VA (Value-Added)</div>
+            <div class="kpi-value" id="sumVA">00:00:00 <span class="kpi-pct">· 0%</span></div>
+          </div>
+          <div class="kpi-card enva">
+            <div class="kpi-label">Total ENVA (Essential)</div>
+            <div class="kpi-value" id="sumENVA">00:00:00 <span class="kpi-pct">· 0%</span></div>
+          </div>
+          <div class="kpi-card nva">
+            <div class="kpi-label">Total NVA (Waste)</div>
+            <div class="kpi-value" id="sumNVA">00:00:00 <span class="kpi-pct">· 0%</span></div>
+          </div>
+          <div class="kpi-card total">
+            <div class="kpi-label">Logged Cycle Time</div>
+            <div class="kpi-value" id="sumTotal">00:00:00</div>
+          </div>
+        </div>
+
+        <div class="stacked-bar-wrap">
+          <div class="stacked-bar" id="barOuter"></div>
+          <div class="bar-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--va);"></span>VA (Customer Value)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--enva);"></span>ENVA (Business / Safety Required)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--nva);"></span>NVA (Eliminate Waste)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. OPERATION LOG DATA GRID -->
+    <section class="panel" aria-label="Operation Log">
+      <div class="panel-header">
+        <div class="panel-title">Operation Sequence Log — <span id="tableAssemblyName" style="color:var(--sandvik-orange);">—</span></div>
+        <div class="panel-meta">ALL TIMES IN HH:MM:SS</div>
+      </div>
+      <div class="table-responsive">
+        <table class="log-table" id="logTable" style="display:none;">
+          <thead>
+            <tr>
+              <th style="width:44px;">#</th>
+              <th>Operation</th>
+              <th>Start</th>
+              <th>End</th>
+              <th>VA</th>
+              <th>ENVA</th>
+              <th>NVA</th>
+              <th>Reclassify</th>
+              <th style="width:84px;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="logTbody"></tbody>
+        </table>
+        <div class="empty-state" id="logEmpty">
+          <div class="empty-title">No Operations Logged Yet</div>
+          <div class="empty-sub">Start the clock, enter or pick an operation tag, and tap VA, ENVA, or NVA to record your first time segment.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-spec">
+      <span>SANDVIK Industrial Engineering Time-Study Utility · Local browser persistence enabled (`assembly-time-study:v1`).</span>
+      <span>Excel export generates a multi-tab `.xlsx` workbook (Summary + 1 sheet per assembly).</span>
+    </footer>
+  </main>
+
+  <!-- Custom Confirmation Dialog (Replaces native confirm()) -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <h3 id="modalTitle">Delete Assembly?</h3>
+      <p id="modalMessage">Are you sure you want to delete this assembly and all its logged operations?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="modalCancelBtn">Cancel</button>
+        <button type="button" class="btn-danger-solid" id="modalConfirmBtn">Delete Assembly</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  // Preserve exact storage key for seamless continuity with existing studies
+  const STORAGE_KEY = 'assembly-time-study:v1';
+  const META_KEY = 'sandvik-time-study:meta';
+
+  let assemblies = [];   // {id, name, elapsedBeforePauseSec, running, runStartedAtMs, operations:[{label, startSec, endSec, category}]}
+  let activeId = null;
+  let pendingDeleteId = null;
+  let parallelMonitorVisible = true;
+  const draftLabels = {}; // Keeps in-progress operation text per assembly ID so typing doesn't get wiped on 1s ticks
+
+  const el = id => document.getElementById(id);
+
+  // ==========================================================================
+  // THEME & STATION METADATA MANAGEMENT
+  // ==========================================================================
+  function initThemeAndMeta() {
+    try {
+      const meta = JSON.parse(localStorage.getItem(META_KEY) || '{}');
+      if (meta.station) {
+        el('stationMetaInput').value = meta.station;
+      }
+      const savedTheme = meta.theme || 'light';
+      applyTheme(savedTheme);
+    } catch (e) {
+      applyTheme('light');
+    }
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    const isDark = theme === 'dark';
+    el('themeLabel').textContent = isDark ? 'Light Mode' : 'Dark Mode';
+    el('themeIcon').textContent = isDark ? '☀' : '◐';
+    saveMeta();
+  }
+
+  function saveMeta() {
+    try {
+      const theme = document.documentElement.getAttribute('data-theme') || 'light';
+      const station = el('stationMetaInput').value.trim();
+      localStorage.setItem(META_KEY, JSON.stringify({ theme, station }));
+    } catch (e) { /* ignore */ }
+  }
+
+  el('themeToggleBtn').addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme') || 'light';
+    applyTheme(current === 'dark' ? 'light' : 'dark');
+  });
+
+  el('stationMetaInput').addEventListener('input', saveMeta);
+
+  // ==========================================================================
+  // STATE PERSISTENCE (100% BACKWARD COMPATIBLE)
+  // ==========================================================================
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.assemblies)) {
+          assemblies = parsed.assemblies;
+          activeId = parsed.activeId || (assemblies[0] && assemblies[0].id) || null;
+        }
+      }
+    } catch (e) { /* unavailable — start fresh */ }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ assemblies, activeId }));
+    } catch (e) { /* ignore */ }
+  }
+
+  // ==========================================================================
+  // TIME FORMATTING & HELPERS
+  // ==========================================================================
+  function fmtHMS(totalSec) {
+    totalSec = Math.max(0, Math.round(totalSec));
+    const h = Math.floor(totalSec / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = totalSec % 60;
+    return [h, m, s].map(v => String(v).padStart(2, '0')).join(':');
+  }
+
+  function escapeXml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function uid() {
+    return 'a' + Math.random().toString(36).slice(2, 9);
+  }
+
+  function getActive() {
+    return assemblies.find(a => a.id === activeId) || null;
+  }
+
+  function currentElapsedSec(a) {
+    if (!a) return 0;
+    if (!a.running) return a.elapsedBeforePauseSec || 0;
+    return (a.elapsedBeforePauseSec || 0) + (Date.now() - a.runStartedAtMs) / 1000;
+  }
+
+  function lastMarkSec(a) {
+    if (!a || a.operations.length === 0) return 0;
+    return a.operations[a.operations.length - 1].endSec;
+  }
+
+  let tickHandle = null;
+  function anyRunning() {
+    return assemblies.some(a => a.running);
+  }
+
+  function startTicking() {
+    if (tickHandle) return;
+    tickHandle = setInterval(() => {
+      renderClock();
+      renderTabs();
+      updateParallelTimersOnly();
+      if (!anyRunning()) stopTicking();
+    }, 1000);
+  }
+
+  function stopTicking() {
+    if (tickHandle) {
+      clearInterval(tickHandle);
+      tickHandle = null;
+    }
+  }
+
+  // ==========================================================================
+  // CUSTOM MODAL CONFIRMATION & ASSEMBLY TABS RENDERING
+  // ==========================================================================
+  function openDeleteModal(assembly) {
+    pendingDeleteId = assembly.id;
+    el('modalTitle').textContent = `Delete "${assembly.name}"?`;
+    el('modalMessage').textContent = `This will permanently remove "${assembly.name}" and its ${assembly.operations.length} logged operation(s).`;
+    el('confirmModal').classList.add('open');
+  }
+
+  function closeDeleteModal() {
+    pendingDeleteId = null;
+    el('confirmModal').classList.remove('open');
+  }
+
+  el('modalCancelBtn').addEventListener('click', closeDeleteModal);
+  el('confirmModal').addEventListener('click', (e) => {
+    if (e.target === el('confirmModal')) closeDeleteModal();
+  });
+
+  el('modalConfirmBtn').addEventListener('click', () => {
+    if (pendingDeleteId) {
+      assemblies = assemblies.filter(x => x.id !== pendingDeleteId);
+      if (activeId === pendingDeleteId) {
+        activeId = assemblies[0] ? assemblies[0].id : null;
+      }
+      saveState();
+      renderAll();
+      showToast('Assembly deleted.');
+    }
+    closeDeleteModal();
+  });
+
+  function renderTabs() {
+    const wrap = el('assemblyTabs');
+    if (assemblies.length === 0) {
+      wrap.innerHTML = '<span style="font-size:12.5px;color:var(--ink-muted);font-family:var(--font-mono);">NO ACTIVE ASSEMBLIES — ADD ONE ON THE RIGHT →</span>';
+      return;
+    }
+
+    wrap.innerHTML = assemblies.map(a => {
+      const elapsed = fmtHMS(currentElapsedSec(a));
+      return `
+        <div class="assembly-tab ${a.id === activeId ? 'active' : ''} ${a.running ? 'running' : ''}" data-id="${a.id}" role="button" tabindex="0">
+          <span class="status-dot" title="${a.running ? 'Clock running' : 'Idle'}"></span>
+          <span>${escapeXml(a.name)}</span>
+          <span class="tab-time">${elapsed}</span>
+          <span class="tab-del" data-del="${a.id}" title="Delete assembly">✕</span>
+        </div>
+      `;
+    }).join('');
+
+    wrap.querySelectorAll('.assembly-tab').forEach(tab => {
+      tab.addEventListener('click', (e) => {
+        if (e.target.hasAttribute('data-del')) return;
+        activeId = tab.getAttribute('data-id');
+        saveState();
+        renderAll();
+      });
+    });
+
+    wrap.querySelectorAll('[data-del]').forEach(x => {
+      x.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = x.getAttribute('data-del');
+        const targetAssembly = assemblies.find(item => item.id === id);
+        if (targetAssembly) openDeleteModal(targetAssembly);
+      });
+    });
+  }
+
+  el('addAssemblyBtn').addEventListener('click', () => {
+    const name = el('newAssemblyName').value.trim();
+    if (!name) {
+      el('newAssemblyName').focus();
+      return;
+    }
+    const a = {
+      id: uid(),
+      name,
+      elapsedBeforePauseSec: 0,
+      running: false,
+      runStartedAtMs: null,
+      operations: []
+    };
+    assemblies.push(a);
+    activeId = a.id;
+    el('newAssemblyName').value = '';
+    saveState();
+    renderAll();
+    showToast(`Added assembly: ${name}`);
+  });
+
+  el('newAssemblyName').addEventListener('keydown', e => {
+    if (e.key === 'Enter') el('addAssemblyBtn').click();
+  });
+
+  // ==========================================================================
+  // PARALLEL MULTI-ASSEMBLY MONITOR & FLEET CONTROLS
+  // ==========================================================================
+  function updateFleetToolbar() {
+    const runningCount = assemblies.filter(a => a.running).length;
+    const badge = el('fleetRunningBadge');
+    badge.textContent = `${runningCount} RUNNING`;
+    if (runningCount > 0) {
+      badge.classList.add('active-fleet');
+    } else {
+      badge.classList.remove('active-fleet');
+    }
+
+    el('startAllBtn').disabled = assemblies.length === 0 || runningCount === assemblies.length;
+    el('pauseAllBtn').disabled = runningCount === 0;
+    el('parallelPanelMeta').textContent = `${assemblies.length} WORK ORDER${assemblies.length === 1 ? '' : 'S'} · ${runningCount} ACTIVE`;
+  }
+
+  function updateParallelTimersOnly() {
+    assemblies.forEach(a => {
+      const cycleEl = document.querySelector(`[data-pcycle="${a.id}"]`);
+      const lapEl = document.querySelector(`[data-plap="${a.id}"]`);
+      if (cycleEl && lapEl) {
+        const elapsed = currentElapsedSec(a);
+        const lap = Math.max(0, elapsed - lastMarkSec(a));
+        cycleEl.textContent = fmtHMS(elapsed);
+        lapEl.textContent = fmtHMS(lap);
+      }
+    });
+  }
+
+  function renderParallelGrid() {
+    updateFleetToolbar();
+    const panel = el('parallelMonitorPanel');
+    const grid = el('parallelGrid');
+    if (assemblies.length === 0) {
+      panel.style.display = 'none';
+      return;
+    }
+    panel.style.display = 'block';
+    el('parallelMonitorBody').style.display = parallelMonitorVisible ? 'block' : 'none';
+    el('toggleParallelBtn').textContent = parallelMonitorVisible ? '▾ Hide Parallel Monitor' : '▸ Show Parallel Monitor';
+
+    if (!parallelMonitorVisible) return;
+
+    grid.innerHTML = assemblies.map(a => {
+      const elapsed = currentElapsedSec(a);
+      const activeLap = Math.max(0, elapsed - lastMarkSec(a));
+      const isSelected = a.id === activeId;
+      const draftVal = draftLabels[a.id] !== undefined ? draftLabels[a.id] : '';
+      return `
+        <div class="parallel-card ${isSelected ? 'is-selected' : ''} ${a.running ? 'is-running' : ''}" data-pcard="${a.id}">
+          <div class="pcard-header">
+            <div class="pcard-title-wrap">
+              <span class="status-dot" style="width:8px;height:8px;border-radius:50%;background:${a.running ? '#2CE68A' : 'var(--ink-muted)'};flex-shrink:0;"></span>
+              <span class="pcard-name" data-select-assembly="${a.id}" title="Click to inspect breakdown &amp; log">${escapeXml(a.name)}</span>
+            </div>
+            <span style="font-family:var(--font-mono);font-size:10.5px;color:${a.running ? 'var(--va)' : 'var(--ink-muted)'};font-weight:700;">
+              ${a.running ? 'RUNNING' : (elapsed > 0 ? 'PAUSED' : 'READY')}
+            </span>
+          </div>
+
+          <div class="pcard-timers">
+            <span class="pcard-cycle" data-pcycle="${a.id}">${fmtHMS(elapsed)}</span>
+            <span class="pcard-lap">LAP: <strong data-plap="${a.id}">${fmtHMS(activeLap)}</strong></span>
+          </div>
+
+          <input type="text" class="pcard-op-input" data-pop-input="${a.id}" value="${escapeXml(draftVal)}" placeholder="Operation for ${escapeXml(a.name)}...">
+
+          <div class="pcard-lap-row">
+            <button type="button" class="pcard-lap-btn va" data-plap-btn="${a.id}" data-cat="VA" ${!a.running ? 'disabled' : ''}>+ VA</button>
+            <button type="button" class="pcard-lap-btn enva" data-plap-btn="${a.id}" data-cat="ENVA" ${!a.running ? 'disabled' : ''}>+ ENVA</button>
+            <button type="button" class="pcard-lap-btn nva" data-plap-btn="${a.id}" data-cat="NVA" ${!a.running ? 'disabled' : ''}>+ NVA</button>
+          </div>
+
+          <div class="pcard-footer">
+            <button type="button" class="${a.running ? 'btn-stop' : 'btn-start'} pcard-mini-btn" data-ptoggle="${a.id}">
+              ${a.running ? '■ Pause' : (elapsed > 0 ? '▶ Resume' : '▶ Start')}
+            </button>
+            <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);">${a.operations.length} ops</span>
+            <button type="button" class="btn-secondary pcard-mini-btn" data-select-assembly="${a.id}">
+              ${isSelected ? 'Viewing Details' : 'Inspect Log'}
+            </button>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    // Wire card events
+    grid.querySelectorAll('[data-select-assembly]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeId = btn.getAttribute('data-select-assembly');
+        saveState();
+        renderAll();
+      });
+    });
+
+    grid.querySelectorAll('[data-pop-input]').forEach(inp => {
+      inp.addEventListener('input', () => {
+        const id = inp.getAttribute('data-pop-input');
+        draftLabels[id] = inp.value;
+        if (id === activeId) {
+          el('taskLabel').value = inp.value;
+        }
+      });
+    });
+
+    grid.querySelectorAll('[data-ptoggle]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-ptoggle');
+        const target = assemblies.find(x => x.id === id);
+        if (!target) return;
+        if (target.running) {
+          pauseAssemblyById(id);
+        } else {
+          startAssemblyById(id);
+        }
+      });
+    });
+
+    grid.querySelectorAll('[data-plap-btn]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-plap-btn');
+        const cat = btn.getAttribute('data-cat');
+        const inp = grid.querySelector(`[data-pop-input="${id}"]`);
+        const customLabel = inp ? inp.value.trim() : '';
+        markSegmentForAssembly(id, cat, customLabel);
+        draftLabels[id] = '';
+        if (id === activeId) el('taskLabel').value = '';
+      });
+    });
+  }
+
+  function startAssemblyById(id) {
+    const target = assemblies.find(x => x.id === id);
+    if (!target || target.running) return;
+    target.running = true;
+    target.runStartedAtMs = Date.now();
+    saveState();
+    startTicking();
+    renderAll();
+  }
+
+  function pauseAssemblyById(id) {
+    const target = assemblies.find(x => x.id === id);
+    if (!target || !target.running) return;
+    target.elapsedBeforePauseSec = currentElapsedSec(target);
+    target.running = false;
+    target.runStartedAtMs = null;
+    saveState();
+    if (!anyRunning()) stopTicking();
+    renderAll();
+  }
+
+  el('startAllBtn').addEventListener('click', () => {
+    const now = Date.now();
+    let startedCount = 0;
+    assemblies.forEach(a => {
+      if (!a.running) {
+        a.running = true;
+        a.runStartedAtMs = now;
+        startedCount++;
+      }
+    });
+    if (startedCount > 0) {
+      saveState();
+      startTicking();
+      renderAll();
+      showToast(`Started ${startedCount} assembly clock${startedCount === 1 ? '' : 's'} simultaneously.`);
+    }
+  });
+
+  el('pauseAllBtn').addEventListener('click', () => {
+    let pausedCount = 0;
+    assemblies.forEach(a => {
+      if (a.running) {
+        a.elapsedBeforePauseSec = currentElapsedSec(a);
+        a.running = false;
+        a.runStartedAtMs = null;
+        pausedCount++;
+      }
+    });
+    if (pausedCount > 0) {
+      saveState();
+      stopTicking();
+      renderAll();
+      showToast(`Paused ${pausedCount} running assembly clock${pausedCount === 1 ? '' : 's'}.`);
+    }
+  });
+
+  el('toggleParallelBtn').addEventListener('click', () => {
+    parallelMonitorVisible = !parallelMonitorVisible;
+    renderParallelGrid();
+  });
+
+  // ==========================================================================
+  // LIVE CHRONOMETER & LAP LOGGING
+  // ==========================================================================
+  function renderClock() {
+    const a = getActive();
+    const has = !!a;
+    el('noAssemblyState').style.display = has ? 'none' : 'block';
+    el('clockControlsWrap').style.display = has ? 'block' : 'none';
+    if (!has) {
+      el('statusHint').textContent = 'SELECT OR ADD AN ASSEMBLY';
+      if (!anyRunning()) stopTicking();
+      return;
+    }
+
+    const elapsed = currentElapsedSec(a);
+    const activeLapSec = Math.max(0, elapsed - lastMarkSec(a));
+
+    el('clockDisplay').textContent = fmtHMS(elapsed);
+    el('currentLapDisplay').textContent = fmtHMS(activeLapSec);
+    el('clockAssemblyTag').textContent = a.name.length > 18 ? a.name.slice(0, 17) + '…' : a.name;
+
+    const unit = el('chronometerUnit');
+    const badge = el('chronoStateBadge');
+    if (a.running) {
+      unit.classList.add('is-running');
+      badge.textContent = 'RUNNING';
+      el('statusHint').textContent = `ACTIVE STUDY · ${a.name.toUpperCase()}`;
+    } else if (elapsed > 0) {
+      unit.classList.remove('is-running');
+      badge.textContent = 'PAUSED';
+      el('statusHint').textContent = `SESSION PAUSED · ${a.name.toUpperCase()}`;
+    } else {
+      unit.classList.remove('is-running');
+      badge.textContent = 'READY';
+      el('statusHint').textContent = `READY TO START · ${a.name.toUpperCase()}`;
+    }
+
+    const started = elapsed > 0 || a.running;
+    el('startBtn').disabled = a.running;
+    el('startBtn').textContent = started && !a.running && elapsed > 0 ? '▶ Resume Clock' : '▶ Start Clock';
+    el('endBtn').disabled = !a.running;
+    el('markVA').disabled = !a.running;
+    el('markENVA').disabled = !a.running;
+    el('markNVA').disabled = !a.running;
+
+    if (anyRunning()) startTicking();
+    else stopTicking();
+  }
+
+  el('startBtn').addEventListener('click', () => {
+    const a = getActive();
+    if (!a || a.running) return;
+    // Concurrent mode: starting this assembly runs alongside any other active assemblies
+    startAssemblyById(a.id);
+  });
+
+  el('endBtn').addEventListener('click', () => {
+    const a = getActive();
+    if (!a || !a.running) return;
+    pauseAssemblyById(a.id);
+    showToast(`Paused ${a.name}.`);
+  });
+
+  el('taskLabel').addEventListener('input', () => {
+    const a = getActive();
+    if (a) {
+      draftLabels[a.id] = el('taskLabel').value;
+      const pInput = document.querySelector(`[data-pop-input="${a.id}"]`);
+      if (pInput) pInput.value = el('taskLabel').value;
+    }
+  });
+
+  function markSegmentForAssembly(assemblyId, category, explicitLabel) {
+    const a = assemblies.find(x => x.id === assemblyId);
+    if (!a || !a.running) return;
+    const nowSec = currentElapsedSec(a);
+    const startSec = lastMarkSec(a);
+    if (nowSec <= startSec) {
+      showToast('Wait at least 1 second before logging a lap.');
+      return;
+    }
+    const label = (explicitLabel !== undefined ? explicitLabel : el('taskLabel').value.trim()) || '(unlabeled)';
+    a.operations.push({ label, startSec, endSec: nowSec, category });
+    saveState();
+    renderAll();
+    showToast(`${a.name}: Logged ${category} (${fmtHMS(nowSec - startSec)})`);
+  }
+
+  function markSegment(category) {
+    const a = getActive();
+    if (!a || !a.running) return;
+    const label = el('taskLabel').value.trim();
+    markSegmentForAssembly(a.id, category, label);
+    draftLabels[a.id] = '';
+    el('taskLabel').value = '';
+    el('taskLabel').focus();
+  }
+
+  el('markVA').addEventListener('click', () => markSegment('VA'));
+  el('markENVA').addEventListener('click', () => markSegment('ENVA'));
+  el('markNVA').addEventListener('click', () => markSegment('NVA'));
+
+  // Quick-tag preset chips
+  document.querySelectorAll('.preset-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const preset = chip.getAttribute('data-preset');
+      const input = el('taskLabel');
+      input.value = preset;
+      input.focus();
+    });
+  });
+
+  // Keyboard shortcuts [1], [2], [3] when not typing in a text input
+  document.addEventListener('keydown', (e) => {
+    const tag = document.activeElement && document.activeElement.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    const a = getActive();
+    if (!a || !a.running) return;
+    if (e.key === '1') { e.preventDefault(); markSegment('VA'); }
+    else if (e.key === '2') { e.preventDefault(); markSegment('ENVA'); }
+    else if (e.key === '3') { e.preventDefault(); markSegment('NVA'); }
+  });
+
+  // ==========================================================================
+  // LEAN BREAKDOWN METRICS & STACKED BAR
+  // ==========================================================================
+  function totalsFor(a) {
+    const t = { VA: 0, ENVA: 0, NVA: 0 };
+    a.operations.forEach(op => {
+      t[op.category] = (t[op.category] || 0) + (op.endSec - op.startSec);
+    });
+    return t;
+  }
+
+  function renderBreakdown() {
+    const a = getActive();
+    el('breakdownAssemblyName').textContent = a ? a.name : '—';
+    if (!a) {
+      el('sumVA').innerHTML = '00:00:00 <span class="kpi-pct">· 0%</span>';
+      el('sumENVA').innerHTML = '00:00:00 <span class="kpi-pct">· 0%</span>';
+      el('sumNVA').innerHTML = '00:00:00 <span class="kpi-pct">· 0%</span>';
+      el('sumTotal').textContent = '00:00:00';
+      el('totalHint').textContent = '0 OPERATIONS LOGGED';
+      el('barOuter').innerHTML = '';
+      return;
+    }
+
+    const t = totalsFor(a);
+    const total = t.VA + t.ENVA + t.NVA;
+    const pct = v => total > 0 ? Math.round((v / total) * 100) : 0;
+
+    const pVA = pct(t.VA);
+    const pENVA = pct(t.ENVA);
+    const pNVA = pct(t.NVA);
+
+    el('sumVA').innerHTML = `${fmtHMS(t.VA)} <span class="kpi-pct">· ${pVA}%</span>`;
+    el('sumENVA').innerHTML = `${fmtHMS(t.ENVA)} <span class="kpi-pct">· ${pENVA}%</span>`;
+    el('sumNVA').innerHTML = `${fmtHMS(t.NVA)} <span class="kpi-pct">· ${pNVA}%</span>`;
+    el('sumTotal').textContent = fmtHMS(total);
+    el('totalHint').textContent = `${a.operations.length} OPERATION${a.operations.length === 1 ? '' : 'S'} LOGGED`;
+
+    const barOuter = el('barOuter');
+    if (total <= 0) {
+      barOuter.innerHTML = '';
+    } else {
+      barOuter.innerHTML = `
+        <div class="bar-segment" style="width:${pVA}%;background:var(--va);" title="VA: ${pVA}%">${pVA >= 9 ? pVA + '%' : ''}</div>
+        <div class="bar-segment" style="width:${pENVA}%;background:var(--enva);" title="ENVA: ${pENVA}%">${pENVA >= 9 ? pENVA + '%' : ''}</div>
+        <div class="bar-segment" style="width:${pNVA}%;background:var(--nva);" title="NVA: ${pNVA}%">${pNVA >= 9 ? pNVA + '%' : ''}</div>
+      `;
+    }
+  }
+
+  // ==========================================================================
+  // OPERATION LOG TABLE
+  // ==========================================================================
+  function renderTable() {
+    const a = getActive();
+    el('tableAssemblyName').textContent = a ? a.name : '—';
+    const table = el('logTable');
+    const empty = el('logEmpty');
+    const tbody = el('logTbody');
+
+    if (!a || a.operations.length === 0) {
+      table.style.display = 'none';
+      empty.style.display = 'block';
+      tbody.innerHTML = '';
+      return;
+    }
+
+    table.style.display = 'table';
+    empty.style.display = 'none';
+
+    tbody.innerHTML = a.operations.map((op, i) => {
+      const dur = fmtHMS(op.endSec - op.startSec);
+      const cell = cat => op.category === cat
+        ? `<td class="cat-cell ${cat.toLowerCase()}">${dur}</td>`
+        : `<td>—</td>`;
+
+      return `<tr>
+        <td style="color:var(--ink-muted);">${String(i + 1).padStart(2, '0')}</td>
+        <td class="op-desc-cell">${escapeXml(op.label)}</td>
+        <td>${fmtHMS(op.startSec)}</td>
+        <td>${fmtHMS(op.endSec)}</td>
+        ${cell('VA')}
+        ${cell('ENVA')}
+        ${cell('NVA')}
+        <td>
+          <select class="cat-select" data-reclass="${i}" aria-label="Change category for step ${i + 1}">
+            <option value="VA" ${op.category === 'VA' ? 'selected' : ''}>VA</option>
+            <option value="ENVA" ${op.category === 'ENVA' ? 'selected' : ''}>ENVA</option>
+            <option value="NVA" ${op.category === 'NVA' ? 'selected' : ''}>NVA</option>
+          </select>
+        </td>
+        <td>
+          <button type="button" class="btn-row-remove" data-remove="${i}">Remove</button>
+        </td>
+      </tr>`;
+    }).join('');
+
+    tbody.querySelectorAll('[data-reclass]').forEach(sel => {
+      sel.addEventListener('change', () => {
+        const idx = Number(sel.getAttribute('data-reclass'));
+        a.operations[idx].category = sel.value;
+        saveState();
+        renderBreakdown();
+        renderTable();
+      });
+    });
+
+    tbody.querySelectorAll('[data-remove]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        a.operations.splice(Number(btn.getAttribute('data-remove')), 1);
+        saveState();
+        renderClock();
+        renderBreakdown();
+        renderTable();
+      });
+    });
+  }
+
+  function renderAll() {
+    renderTabs();
+    renderParallelGrid();
+    renderClock();
+    renderBreakdown();
+    renderTable();
+  }
+
+  // ==========================================================================
+  // TOAST FEEDBACK
+  // ==========================================================================
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = el('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+  }
+
+  // ==========================================================================
+  // MULTI-SHEET EXCEL EXPORT (SHEETJS ON-DEMAND)
+  // ==========================================================================
+  let xlsxLoadPromise = null;
+  function ensureXlsxLoaded() {
+    if (typeof XLSX !== 'undefined') return Promise.resolve();
+    if (xlsxLoadPromise) return xlsxLoadPromise;
+    xlsxLoadPromise = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+      s.onload = () => resolve();
+      s.onerror = () => {
+        xlsxLoadPromise = null;
+        reject(new Error('load failed'));
+      };
+      document.head.appendChild(s);
+    });
+    return xlsxLoadPromise;
+  }
+
+  async function exportExcel() {
+    if (assemblies.length === 0) {
+      showToast('No assemblies to export yet.');
+      return;
+    }
+
+    const exportBtn = el('exportBtn');
+    const originalHTML = exportBtn.innerHTML;
+    exportBtn.disabled = true;
+    exportBtn.innerHTML = '<span>Preparing .XLSX…</span>';
+
+    try {
+      await ensureXlsxLoaded();
+    } catch (e) {
+      showToast('Export library did not load — check network connection.');
+      exportBtn.disabled = false;
+      exportBtn.innerHTML = originalHTML;
+      return;
+    }
+
+    exportBtn.disabled = false;
+    exportBtn.innerHTML = originalHTML;
+
+    const wb = XLSX.utils.book_new();
+    const stationTag = el('stationMetaInput').value.trim();
+    const summaryRows = [
+      ['SANDVIK — Assembly Time Study Summary'],
+      ['Bay / Line', stationTag || 'Not specified', 'Export Date', new Date().toISOString().slice(0, 10)],
+      [],
+      ['Assembly', 'Total Time', 'Total VA', 'Total ENVA', 'Total NVA', 'VA %']
+    ];
+
+    assemblies.forEach(a => {
+      const t = totalsFor(a);
+      const total = t.VA + t.ENVA + t.NVA;
+      const vaPct = total > 0 ? Math.round((t.VA / total) * 100) + '%' : '0%';
+      summaryRows.push([a.name, fmtHMS(total), fmtHMS(t.VA), fmtHMS(t.ENVA), fmtHMS(t.NVA), vaPct]);
+
+      const rows = [
+        ['Operation', 'Start time', 'End time', 'VA', 'ENVA', 'NVA']
+      ];
+
+      a.operations.forEach(op => {
+        const dur = fmtHMS(op.endSec - op.startSec);
+        rows.push([
+          op.label,
+          fmtHMS(op.startSec),
+          fmtHMS(op.endSec),
+          op.category === 'VA' ? dur : '',
+          op.category === 'ENVA' ? dur : '',
+          op.category === 'NVA' ? dur : ''
+        ]);
+      });
+
+      rows.push([]);
+      rows.push(['Total Time', fmtHMS(total)]);
+      rows.push(['Total VA', fmtHMS(t.VA)]);
+      rows.push(['Total ENVA', fmtHMS(t.ENVA)]);
+      rows.push(['Total NVA', fmtHMS(t.NVA)]);
+
+      const ws = XLSX.utils.aoa_to_sheet(rows);
+      ws['!cols'] = [{ wch: 34 }, { wch: 12 }, { wch: 12 }, { wch: 11 }, { wch: 11 }, { wch: 11 }];
+
+      let sheetName = a.name.replace(/[\\\/\?\*\[\]:]/g, ' ').slice(0, 31) || 'Assembly';
+      let base = sheetName, n = 1;
+      while (wb.SheetNames.includes(sheetName)) {
+        sheetName = base.slice(0, 28) + ' ' + (++n);
+      }
+      XLSX.utils.book_append_sheet(wb, ws, sheetName);
+    });
+
+    const summaryWs = XLSX.utils.aoa_to_sheet(summaryRows);
+    summaryWs['!cols'] = [{ wch: 32 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 10 }];
+    XLSX.utils.book_append_sheet(wb, summaryWs, 'Summary');
+    wb.SheetNames.unshift(wb.SheetNames.pop());
+
+    const wbArray = XLSX.write(wb, { type: 'array', bookType: 'xlsx' });
+    const blob = new Blob([wbArray], {
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+    });
+    const filename = `sandvik-time-study-${new Date().toISOString().slice(0, 10)}.xlsx`;
+
+    try {
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      showToast(`Exported ${filename}`);
+    } catch (err) {
+      showToast('Could not save the Excel file.');
+    }
+  }
+
+  el('exportBtn').addEventListener('click', exportExcel);
+
+  // Initialize application
+  initThemeAndMeta();
+  loadState();
+  renderAll();
+})();
+</script>
+</body>
+</html>
